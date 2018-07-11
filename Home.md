@@ -3,6 +3,7 @@
 
 ## 实现内容
 ### 指令集
+
 <table id="mips">
     <tr>
         <td align="center">指令</td>
@@ -85,14 +86,14 @@
         <td align="center">101011</td>
         <td align="center">rs</td>
         <td align="center">rt</td>
-        <td align="center" colspan="4">imm16</td>
+        <td align="center" colspan="4">offset16</td>
     </tr>
     <tr>
         <td align="center">lw</td>
         <td align="center">100011</td>
         <td align="center">rs</td>
         <td align="center">rt</td>
-        <td align="center" colspan="4">imm16</td>
+        <td align="center" colspan="4">offset16</td>
     </tr>
     <tr>
         <td align="center">j</td>
@@ -143,4 +144,10 @@
 
 ## 设计
 ### 数据通路图
-![数据通路图]
+<image src="./images/pic1.png"></image>
+### 状态转换图
+<image src="./images/pic2.png"></image> 
+### 指令执行
+* add: 指令进入指令寄存器，31-26位op及5-0位funct送至控制器，25-21位、20-16位分别送至寄存器读地址Ra1、Ra2，读出数据至A、B寄存器，再进入运算器的a、b操作数，得出结果送回寄存器写数据Wd，此时寄存器写地址为指令15-11位，至此rs+rt=>rd指令完成。
+* addi: 指令进入指令寄存器，31-26位op及5-0位funct送至控制器，25-21位送至寄存器读地址Ra1，读出数据至A寄存器，再进入运算器的a操作数，15-0位立即数符号扩展后进入运算器的b操作数，得出结果送回寄存器写数据wd，此时寄存器写地址为指令20-16位，至此rs+imm16=>rt指令完成。
+* bne: 指令进入指令寄存器，PC的值进入运算器的a操作数，指令15-0位offset进入运算器的b操作数，求和后存入ALUout，作为若需修改PC时的PC来源；31-26位op及5-0位funct送至控制器，25-21位、20-16位分别送至寄存器读地址Ra1、Ra2，读出数据至A、B寄存器，再进入运算器的a、b操作数，将零标志位取反后与PCWC2相与，控制PC是否修改。
