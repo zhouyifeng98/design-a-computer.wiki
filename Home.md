@@ -170,5 +170,5 @@
 * 我们采用了ROM与RAM的IP核，测试时发现访存时间不稳定，于是将CPU频率降至主存频率的一半，以解决此问题。
 ### 指令
 * 本项目只实现了16条指令，如果使用一些软件进行汇编-机器的翻译，某些特殊情况会出现翻译出不在这16条指令中的指令(如：翻译软件检测到它认为不能实现的操作，翻译时自动寻找替代的指令)
-##参考文献
+## 参考文献
 * [1]David,A.Patterson&John,L.Hennessy: Computer Organization And Design 3th[M]. San Francisco: Margan Kaufmann, 2005
